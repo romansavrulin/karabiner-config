@@ -129,7 +129,7 @@ Combine with arrow keys, e.g. `Space`+`f`+`j` = `Cmd+Left`.
 
 #### App & Tab Switching
 
-Hold `Space` and press `Caps Lock` or `Left Shift` to open the app switcher. Space keeps Command held on macOS and Alt held in Windows until you release Space. On macOS, hold Caps Lock to cycle forward repeatedly or Left Shift to cycle backward repeatedly.
+Hold `Space` and press `Caps Lock` or `Left Shift` to open the app switcher. Space keeps Command held on macOS and Alt held in Windows until you release Space. On both systems, hold Caps Lock to cycle forward repeatedly or Left Shift to cycle backward repeatedly.
 
 | Combo | Action |
 |-------|--------|
@@ -210,6 +210,25 @@ A numpad-style layer activated on top of the nav layer. Layout matches the right
 ---
 
 ### 5. Language & Register Switch
+
+#### Windows App sessions
+
+These shortcuts apply inside the remote desktop (`AXScrollArea`). Press the keys in the order shown and hold Space until the last key is released.
+
+| Shortcut | Action |
+|---|---|
+| `Space + D + Caps Lock` | Toggle the Mac's Caps Lock state directly through IOKit. |
+| `Caps Lock` | Switch English/Russian on the Mac and send Alt+Shift to Windows. |
+| `Space + X` | Switch only the Mac input source between English and Russian to correct a mismatch. |
+| `Space + B` | Tap B for an asterisk or hold B for a backslash. |
+| `Option + Backspace` or `Space + D + O` | Delete the previous word using Ctrl+Backspace. |
+| `Command + Backspace` or `Space + F + O` | Delete to the start of the line using Shift+Home followed by Backspace. |
+
+Keep `scripts/caps-lock.swift` under `~/.config/karabiner/scripts/` and install the Xcode Command Line Tools for local Caps Lock control. Windows must use Alt+Shift to toggle between English and Russian. Karabiner cannot read the guest layout.
+
+At the start of a line, Shift+Home may select nothing and Backspace can join the previous line. The line deletion shortcut does not repeat.
+
+#### PuntoSwitcher
 
 Two always-active rules integrating with [PuntoSwitcher](https://yandex.ru/soft/punto/):
 

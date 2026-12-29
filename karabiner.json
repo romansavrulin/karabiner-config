@@ -9,7 +9,10 @@
                         "description": "Windows App (RDP) - session scroll area",
                         "manipulators": [
                             {
-                                "from": { "key_code": "spacebar" },
+                                "from": {
+                                    "key_code": "spacebar",
+                                    "modifiers": { "optional": ["caps_lock"] }
+                                },
                                 "parameters": { "basic.to_if_alone_timeout_milliseconds": 150 },
                                 "to": [
                                     {
@@ -56,13 +59,219 @@
                                 "to_if_other_key_pressed": [
                                     {
                                         "other_keys": [
-                                            { "key_code": "caps_lock" },
-                                            { "key_code": "left_shift" }
+                                            {
+                                                "key_code": "caps_lock",
+                                                "modifiers": { "optional": ["caps_lock"] }
+                                            },
+                                            {
+                                                "key_code": "left_shift",
+                                                "modifiers": { "optional": ["caps_lock"] }
+                                            }
                                         ],
                                         "to": [{ "key_code": "left_option" }]
                                     }
                                 ],
                                 "description": "Space holds Alt after Caps Lock or Left Shift"
+                            },
+                            {
+                                "description": "Space+D: track Option separately from Alt+Tab",
+                                "type": "basic",
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.microsoft\\.rdc\\.macos$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    },
+                                    {
+                                        "name": "accessibility.focused_ui_element.role_string",
+                                        "type": "variable_if",
+                                        "value": "AXScrollArea"
+                                    },
+                                    {
+                                        "type": "variable_if",
+                                        "name": "nav_layer",
+                                        "value": 1
+                                    },
+                                    {
+                                        "type": "variable_if",
+                                        "name": "num_layer",
+                                        "value": 0
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "d",
+                                    "modifiers": { "optional": ["caps_lock"] }
+                                },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "rdp_d_held",
+                                            "value": 1
+                                        }
+                                    },
+                                    {
+                                        "key_code": "left_option",
+                                        "lazy": true
+                                    }
+                                ],
+                                "to_after_key_up": [
+                                    {
+                                        "set_variable": {
+                                            "name": "rdp_d_held",
+                                            "value": 0
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "description": "Space+D+Caps Lock: toggle the Mac lock state locally",
+                                "type": "basic",
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.microsoft\\.rdc\\.macos$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    },
+                                    {
+                                        "name": "accessibility.focused_ui_element.role_string",
+                                        "type": "variable_if",
+                                        "value": "AXScrollArea"
+                                    },
+                                    {
+                                        "type": "variable_if",
+                                        "name": "nav_layer",
+                                        "value": 1
+                                    },
+                                    {
+                                        "type": "variable_if",
+                                        "name": "rdp_d_held",
+                                        "value": 1
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "caps_lock",
+                                    "modifiers": {
+                                        "mandatory": ["left_option"],
+                                        "optional": ["caps_lock"]
+                                    }
+                                },
+                                "to": [{ "shell_command": "/usr/bin/swift \"$HOME/.config/karabiner/scripts/caps-lock.swift\" toggle" }]
+                            },
+                            {
+                                "description": "Local Caps Lock if D has not emitted Option",
+                                "type": "basic",
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.microsoft\\.rdc\\.macos$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    },
+                                    {
+                                        "name": "accessibility.focused_ui_element.role_string",
+                                        "type": "variable_if",
+                                        "value": "AXScrollArea"
+                                    },
+                                    {
+                                        "type": "variable_if",
+                                        "name": "nav_layer",
+                                        "value": 1
+                                    },
+                                    {
+                                        "type": "variable_if",
+                                        "name": "rdp_d_held",
+                                        "value": 1
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "caps_lock",
+                                    "modifiers": { "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "shell_command": "/usr/bin/swift \"$HOME/.config/karabiner/scripts/caps-lock.swift\" toggle" }]
+                            },
+                            {
+                                "description": "Space+X: select RU on Mac only",
+                                "type": "basic",
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.microsoft\\.rdc\\.macos$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    },
+                                    {
+                                        "name": "accessibility.focused_ui_element.role_string",
+                                        "type": "variable_if",
+                                        "value": "AXScrollArea"
+                                    },
+                                    {
+                                        "type": "variable_if",
+                                        "name": "nav_layer",
+                                        "value": 1
+                                    },
+                                    {
+                                        "type": "variable_if",
+                                        "name": "rdp_cmd_layer",
+                                        "value": 0
+                                    },
+                                    {
+                                        "type": "variable_if",
+                                        "name": "num_layer",
+                                        "value": 0
+                                    },
+                                    {
+                                        "type": "input_source_if",
+                                        "input_sources": [{ "language": "^en$" }]
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "x",
+                                    "modifiers": { "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "select_input_source": { "language": "^ru$" } }]
+                            },
+                            {
+                                "description": "Space+X: select EN on Mac only",
+                                "type": "basic",
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.microsoft\\.rdc\\.macos$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    },
+                                    {
+                                        "name": "accessibility.focused_ui_element.role_string",
+                                        "type": "variable_if",
+                                        "value": "AXScrollArea"
+                                    },
+                                    {
+                                        "type": "variable_if",
+                                        "name": "nav_layer",
+                                        "value": 1
+                                    },
+                                    {
+                                        "type": "variable_if",
+                                        "name": "rdp_cmd_layer",
+                                        "value": 0
+                                    },
+                                    {
+                                        "type": "variable_if",
+                                        "name": "num_layer",
+                                        "value": 0
+                                    },
+                                    {
+                                        "type": "input_source_if",
+                                        "input_sources": [{ "language": "^ru$" }]
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "x",
+                                    "modifiers": { "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "select_input_source": { "language": "^en$" } }]
                             },
                             {
                                 "type": "basic",
@@ -82,17 +291,22 @@
                                         "type": "variable_if",
                                         "name": "nav_layer",
                                         "value": 1
+                                    },
+                                    {
+                                        "type": "variable_if",
+                                        "name": "rdp_d_held",
+                                        "value": 0
                                     }
                                 ],
                                 "from": {
                                     "key_code": "caps_lock",
-                                    "modifiers": { "optional": ["left_option"] }
+                                    "modifiers": { "optional": ["left_option", "caps_lock"] }
                                 },
                                 "to": [
                                     {
                                         "key_code": "tab",
                                         "modifiers": [],
-                                        "repeat": false
+                                        "repeat": true
                                     }
                                 ],
                                 "description": "Caps Lock cycles Windows apps forward"
@@ -119,13 +333,13 @@
                                 ],
                                 "from": {
                                     "key_code": "left_shift",
-                                    "modifiers": { "optional": ["left_option"] }
+                                    "modifiers": { "optional": ["left_option", "caps_lock"] }
                                 },
                                 "to": [
                                     {
                                         "key_code": "tab",
                                         "modifiers": ["left_shift"],
-                                        "repeat": false
+                                        "repeat": true
                                     }
                                 ],
                                 "description": "Left Shift cycles Windows apps backward"
@@ -1488,6 +1702,205 @@
                                     }
                                 ],
                                 "type": "basic"
+                            },
+                            {
+                                "type": "basic",
+                                "description": "option + Backspace: delete previous word",
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.microsoft\\.rdc\\.macos$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    },
+                                    {
+                                        "name": "accessibility.focused_ui_element.role_string",
+                                        "type": "variable_if",
+                                        "value": "AXScrollArea"
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "delete_or_backspace",
+                                    "modifiers": {
+                                        "optional": ["caps_lock"],
+                                        "mandatory": ["option"]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "delete_or_backspace",
+                                        "modifiers": ["left_control"],
+                                        "repeat": true
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "basic",
+                                "description": "Space + option + O: delete previous word",
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.microsoft\\.rdc\\.macos$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    },
+                                    {
+                                        "name": "accessibility.focused_ui_element.role_string",
+                                        "type": "variable_if",
+                                        "value": "AXScrollArea"
+                                    },
+                                    {
+                                        "type": "variable_if",
+                                        "name": "nav_layer",
+                                        "value": 1
+                                    },
+                                    {
+                                        "type": "variable_if",
+                                        "name": "num_layer",
+                                        "value": 0
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "o",
+                                    "modifiers": {
+                                        "optional": ["caps_lock"],
+                                        "mandatory": ["option"]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "delete_or_backspace",
+                                        "modifiers": ["left_control"],
+                                        "repeat": true
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "basic",
+                                "description": "command + Backspace: delete to start of line",
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.microsoft\\.rdc\\.macos$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    },
+                                    {
+                                        "name": "accessibility.focused_ui_element.role_string",
+                                        "type": "variable_if",
+                                        "value": "AXScrollArea"
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "delete_or_backspace",
+                                    "modifiers": {
+                                        "optional": ["caps_lock"],
+                                        "mandatory": ["command"]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "home",
+                                        "modifiers": ["left_shift"],
+                                        "hold_down_milliseconds": 30
+                                    },
+                                    {
+                                        "key_code": "delete_or_backspace",
+                                        "repeat": false
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "basic",
+                                "description": "Space + command + O: delete to start of line",
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.microsoft\\.rdc\\.macos$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    },
+                                    {
+                                        "name": "accessibility.focused_ui_element.role_string",
+                                        "type": "variable_if",
+                                        "value": "AXScrollArea"
+                                    },
+                                    {
+                                        "type": "variable_if",
+                                        "name": "nav_layer",
+                                        "value": 1
+                                    },
+                                    {
+                                        "type": "variable_if",
+                                        "name": "num_layer",
+                                        "value": 0
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "o",
+                                    "modifiers": {
+                                        "optional": ["caps_lock"],
+                                        "mandatory": ["command"]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "home",
+                                        "modifiers": ["left_shift"],
+                                        "hold_down_milliseconds": 30
+                                    },
+                                    {
+                                        "key_code": "delete_or_backspace",
+                                        "repeat": false
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "basic",
+                                "description": "Space + F + O: delete to start of line",
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.microsoft\\.rdc\\.macos$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    },
+                                    {
+                                        "name": "accessibility.focused_ui_element.role_string",
+                                        "type": "variable_if",
+                                        "value": "AXScrollArea"
+                                    },
+                                    {
+                                        "type": "variable_if",
+                                        "name": "nav_layer",
+                                        "value": 1
+                                    },
+                                    {
+                                        "type": "variable_if",
+                                        "name": "num_layer",
+                                        "value": 0
+                                    },
+                                    {
+                                        "type": "variable_if",
+                                        "name": "rdp_cmd_layer",
+                                        "value": 1
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "o",
+                                    "modifiers": { "optional": ["caps_lock"] }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "home",
+                                        "modifiers": ["left_shift"],
+                                        "hold_down_milliseconds": 30
+                                    },
+                                    {
+                                        "key_code": "delete_or_backspace",
+                                        "repeat": false
+                                    }
+                                ]
                             },
                             {
                                 "conditions": [
