@@ -9,6 +9,27 @@ defaults write kCFPreferencesAnyApplication TSMLanguageIndicatorEnabled 1
 defaults write -g ApplePressAndHoldEnabled -bool false
 ```
 
+## Mission Control on another Mac
+
+Install this profile and run the following commands from the repository root as the logged-in user. The script requires Swift (Xcode Command Line Tools) and macOS `activateSettings`. It changes only the current user's Mission Control arrow shortcuts.
+
+```sh
+swift scripts/mission-control.swift apply
+swift scripts/mission-control.swift check
+```
+
+`check` is read-only and exits with status 1 if any of the eight assignments differs. Run it before setup to preview the current state. If `apply` reports custom or disabled shortcuts, review them in System Settings → Keyboard → Keyboard Shortcuts → Mission Control. Use `apply --force` only if you want to replace those assignments.
+
+The script moves Mission Control and Spaces to `Ctrl+Option+Cmd+Arrow`, including the Shift variants. Karabiner translates the usual `Ctrl+Arrow` shortcuts outside Windows App sessions. Inside a session (`AXScrollArea`), Windows receives `Ctrl+Arrow` for text navigation. The triple modifier remains available for switching desktops.
+
+Before making changes, the script saves the affected entries to `~/Library/Application Support/karabiner-config/mission-control.plist`. Reapplying an already configured profile leaves that backup intact. To undo setup, disable the “Mission Control outside Windows sessions” rule in Karabiner and run:
+
+```sh
+swift scripts/mission-control.swift restore
+```
+
+Restore requires a backup from this Mac and stops if the shortcuts have changed since setup.
+
 ## Profile: `Internal`
 
 Single active profile targeting the built-in (ANSI) keyboard. Two external keyboards are explicitly **ignored** (they have their own firmware-level mapping).
@@ -108,12 +129,13 @@ Combine with arrow keys, e.g. `Space`+`f`+`j` = `Cmd+Left`.
 
 #### App & Tab Switching
 
+Hold `Space` and press `Caps Lock` or `Left Shift` to open the app switcher. Space keeps Command held on macOS and Alt held in Windows until you release Space. On macOS, hold Caps Lock to cycle forward repeatedly or Left Shift to cycle backward repeatedly.
+
 | Combo | Action |
 |-------|--------|
-| `Caps Lock` | Cmd+Tab (next app) |
-| `Shift`+`Caps Lock` | Cmd+Tab (same, shift-held for reverse) |
+| `Caps Lock` | Next app |
+| `Left Shift` | Previous app |
 | `Ctrl`+`Caps Lock` | Ctrl+Tab (next tab) |
-| `Left Shift` (non-ZMK) | Cmd+\` (prev window same app) |
 | `Left Control` (ZMK kb only) | Ctrl+Shift+Tab (prev tab) |
 
 #### Layout-Independent Symbols
