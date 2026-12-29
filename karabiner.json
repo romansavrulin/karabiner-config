@@ -10,7 +10,811 @@
                 },
                 "rules": [
                     {
-                        "description": "Windows App (RDP) - specific workflow:",
+                        "description": "Windows App (RDP) - session scroll area",
+                        "manipulators": [
+                            {
+                                "from": { "key_code": "spacebar" },
+                                "parameters": { "basic.to_if_alone_timeout_milliseconds": 150 },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "nav_layer",
+                                            "value": 1
+                                        }
+                                    }
+                                ],
+                                "to_after_key_up": [
+                                    {
+                                        "set_variable": {
+                                            "name": "nav_layer",
+                                            "value": 0
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "num_layer",
+                                            "value": 0
+                                        }
+                                    }
+                                ],
+                                "to_if_alone": [
+                                    {
+                                        "key_code": "spacebar",
+                                        "repeat": false
+                                    }
+                                ],
+                                "type": "basic",
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.microsoft\\.rdc\\.macos$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    },
+                                    {
+                                        "name": "accessibility.focused_ui_element.role_string",
+                                        "type": "variable_if",
+                                        "value": "AXScrollArea"
+                                    }
+                                ],
+                                "to_if_other_key_pressed": [
+                                    {
+                                        "other_keys": [
+                                            { "key_code": "caps_lock" },
+                                            { "key_code": "left_shift" }
+                                        ],
+                                        "to": [{ "key_code": "left_option" }]
+                                    }
+                                ],
+                                "description": "Space holds Alt after Caps Lock or Left Shift"
+                            },
+                            {
+                                "type": "basic",
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.microsoft\\.rdc\\.macos$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    },
+                                    {
+                                        "name": "accessibility.focused_ui_element.role_string",
+                                        "type": "variable_if",
+                                        "value": "AXScrollArea"
+                                    },
+                                    {
+                                        "type": "variable_if",
+                                        "name": "nav_layer",
+                                        "value": 1
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "caps_lock",
+                                    "modifiers": { "optional": ["left_option"] }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "tab",
+                                        "modifiers": [],
+                                        "repeat": false
+                                    }
+                                ],
+                                "description": "Caps Lock cycles Windows apps forward"
+                            },
+                            {
+                                "type": "basic",
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.microsoft\\.rdc\\.macos$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    },
+                                    {
+                                        "name": "accessibility.focused_ui_element.role_string",
+                                        "type": "variable_if",
+                                        "value": "AXScrollArea"
+                                    },
+                                    {
+                                        "type": "variable_if",
+                                        "name": "nav_layer",
+                                        "value": 1
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "left_shift",
+                                    "modifiers": { "optional": ["left_option"] }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "tab",
+                                        "modifiers": ["left_shift"],
+                                        "repeat": false
+                                    }
+                                ],
+                                "description": "Left Shift cycles Windows apps backward"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.microsoft\\.rdc\\.macos$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    },
+                                    {
+                                        "name": "accessibility.focused_ui_element.role_string",
+                                        "type": "variable_if",
+                                        "value": "AXScrollArea"
+                                    }
+                                ],
+                                "description": "Swap left cmd to left ctrl for mouse navigation",
+                                "from": {
+                                    "key_code": "left_command",
+                                    "modifiers": { "optional": ["any"] }
+                                },
+                                "to": [{ "key_code": "left_control" }],
+                                "to_if_alone": [{ "key_code": "left_command" }],
+                                "to_if_other_key_pressed": [
+                                    {
+                                        "other_keys": [
+                                            {
+                                                "any": "key_code",
+                                                "modifiers": { "optional": ["any"] }
+                                            }
+                                        ],
+                                        "to": [{ "key_code": "left_command" }]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.microsoft\\.rdc\\.macos$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    },
+                                    {
+                                        "name": "accessibility.focused_ui_element.role_string",
+                                        "type": "variable_if",
+                                        "value": "AXScrollArea"
+                                    },
+                                    {
+                                        "name": "rdp_swap_disabled",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "DISABLED: Swap left ctrl to left cmd",
+                                "from": {
+                                    "key_code": "left_control",
+                                    "modifiers": { "optional": ["any"] }
+                                },
+                                "to": [{ "key_code": "left_command" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.microsoft\\.rdc\\.macos$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    },
+                                    {
+                                        "name": "accessibility.focused_ui_element.role_string",
+                                        "type": "variable_if",
+                                        "value": "AXScrollArea"
+                                    },
+                                    {
+                                        "name": "nav_layer",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "nav_layer a+caps_lock -> Ctrl+Tab (Windows tab switch)",
+                                "from": {
+                                    "key_code": "caps_lock",
+                                    "modifiers": { "mandatory": ["left_command"] }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "tab",
+                                        "modifiers": ["left_control"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.microsoft\\.rdc\\.macos$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    },
+                                    {
+                                        "name": "accessibility.focused_ui_element.role_string",
+                                        "type": "variable_if",
+                                        "value": "AXScrollArea"
+                                    },
+                                    {
+                                        "input_sources": [{ "language": "en" }],
+                                        "type": "input_source_if"
+                                    }
+                                ],
+                                "description": "Caps Lock: EN->RU + Alt+Shift for Windows",
+                                "from": {
+                                    "key_code": "caps_lock",
+                                    "modifiers": { "mandatory": [] }
+                                },
+                                "to_if_alone": [
+                                    { "select_input_source": { "language": "ru" } },
+                                    {
+                                        "hold_down_milliseconds": 200,
+                                        "key_code": "left_shift",
+                                        "modifiers": ["left_alt"]
+                                    }
+                                ],
+                                "to_if_held_down": [{ "key_code": "left_shift" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.microsoft\\.rdc\\.macos$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    },
+                                    {
+                                        "name": "accessibility.focused_ui_element.role_string",
+                                        "type": "variable_if",
+                                        "value": "AXScrollArea"
+                                    },
+                                    {
+                                        "input_sources": [{ "language": "ru" }],
+                                        "type": "input_source_if"
+                                    }
+                                ],
+                                "description": "Caps Lock: RU->EN + Alt+Shift for Windows",
+                                "from": {
+                                    "key_code": "caps_lock",
+                                    "modifiers": { "mandatory": [] }
+                                },
+                                "to_if_alone": [
+                                    { "select_input_source": { "language": "en" } },
+                                    {
+                                        "hold_down_milliseconds": 200,
+                                        "key_code": "left_shift",
+                                        "modifiers": ["left_alt"]
+                                    }
+                                ],
+                                "to_if_held_down": [{ "key_code": "left_shift" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.microsoft\\.rdc\\.macos$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    },
+                                    {
+                                        "name": "accessibility.focused_ui_element.role_string",
+                                        "type": "variable_if",
+                                        "value": "AXScrollArea"
+                                    },
+                                    {
+                                        "name": "nav_layer",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "nav_layer f -> set rdp_cmd_layer for Home/End",
+                                "from": {
+                                    "key_code": "f",
+                                    "modifiers": { "optional": ["any"] }
+                                },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "rdp_cmd_layer",
+                                            "value": 1
+                                        }
+                                    }
+                                ],
+                                "to_after_key_up": [
+                                    {
+                                        "set_variable": {
+                                            "name": "rdp_cmd_layer",
+                                            "value": 0
+                                        }
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.microsoft\\.rdc\\.macos$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    },
+                                    {
+                                        "name": "accessibility.focused_ui_element.role_string",
+                                        "type": "variable_if",
+                                        "value": "AXScrollArea"
+                                    },
+                                    {
+                                        "name": "nav_layer",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "rdp_cmd_layer",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "nav_layer f+j -> Home (Windows)",
+                                "from": {
+                                    "key_code": "j",
+                                    "modifiers": { "optional": ["any"] }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "home",
+                                        "repeat": true
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.microsoft\\.rdc\\.macos$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    },
+                                    {
+                                        "name": "accessibility.focused_ui_element.role_string",
+                                        "type": "variable_if",
+                                        "value": "AXScrollArea"
+                                    },
+                                    {
+                                        "name": "nav_layer",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "rdp_cmd_layer",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "nav_layer f+l -> End (Windows)",
+                                "from": {
+                                    "key_code": "l",
+                                    "modifiers": { "optional": ["any"] }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "end",
+                                        "repeat": true
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.microsoft\\.rdc\\.macos$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    },
+                                    {
+                                        "name": "accessibility.focused_ui_element.role_string",
+                                        "type": "variable_if",
+                                        "value": "AXScrollArea"
+                                    }
+                                ],
+                                "description": "Cmd+C -> Ctrl+C (Copy)",
+                                "from": {
+                                    "key_code": "c",
+                                    "modifiers": { "mandatory": ["command"] }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "c",
+                                        "modifiers": ["control"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.microsoft\\.rdc\\.macos$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    },
+                                    {
+                                        "name": "accessibility.focused_ui_element.role_string",
+                                        "type": "variable_if",
+                                        "value": "AXScrollArea"
+                                    }
+                                ],
+                                "description": "Cmd+V -> Ctrl+V (Paste)",
+                                "from": {
+                                    "key_code": "v",
+                                    "modifiers": { "mandatory": ["command"] }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "v",
+                                        "modifiers": ["control"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.microsoft\\.rdc\\.macos$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    },
+                                    {
+                                        "name": "accessibility.focused_ui_element.role_string",
+                                        "type": "variable_if",
+                                        "value": "AXScrollArea"
+                                    }
+                                ],
+                                "description": "Cmd+X -> Ctrl+X (Cut)",
+                                "from": {
+                                    "key_code": "x",
+                                    "modifiers": { "mandatory": ["command"] }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "x",
+                                        "modifiers": ["control"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.microsoft\\.rdc\\.macos$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    },
+                                    {
+                                        "name": "accessibility.focused_ui_element.role_string",
+                                        "type": "variable_if",
+                                        "value": "AXScrollArea"
+                                    }
+                                ],
+                                "description": "Cmd+Z -> Ctrl+Z (Undo)",
+                                "from": {
+                                    "key_code": "z",
+                                    "modifiers": { "mandatory": ["command"] }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "z",
+                                        "modifiers": ["control"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.microsoft\\.rdc\\.macos$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    },
+                                    {
+                                        "name": "accessibility.focused_ui_element.role_string",
+                                        "type": "variable_if",
+                                        "value": "AXScrollArea"
+                                    }
+                                ],
+                                "description": "Cmd+Shift+Z -> Ctrl+Y (Redo)",
+                                "from": {
+                                    "key_code": "z",
+                                    "modifiers": { "mandatory": ["command", "shift"] }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "y",
+                                        "modifiers": ["control"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.microsoft\\.rdc\\.macos$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    },
+                                    {
+                                        "name": "accessibility.focused_ui_element.role_string",
+                                        "type": "variable_if",
+                                        "value": "AXScrollArea"
+                                    }
+                                ],
+                                "description": "Cmd+A -> Ctrl+A (Select All)",
+                                "from": {
+                                    "key_code": "a",
+                                    "modifiers": { "mandatory": ["command"] }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "a",
+                                        "modifiers": ["control"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.microsoft\\.rdc\\.macos$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    },
+                                    {
+                                        "name": "accessibility.focused_ui_element.role_string",
+                                        "type": "variable_if",
+                                        "value": "AXScrollArea"
+                                    }
+                                ],
+                                "description": "Cmd+S -> Ctrl+S (Save)",
+                                "from": {
+                                    "key_code": "s",
+                                    "modifiers": { "mandatory": ["command"] }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "s",
+                                        "modifiers": ["control"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.microsoft\\.rdc\\.macos$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    },
+                                    {
+                                        "name": "accessibility.focused_ui_element.role_string",
+                                        "type": "variable_if",
+                                        "value": "AXScrollArea"
+                                    }
+                                ],
+                                "description": "Cmd+N -> Ctrl+N (New)",
+                                "from": {
+                                    "key_code": "n",
+                                    "modifiers": { "mandatory": ["command"] }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "n",
+                                        "modifiers": ["control"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.microsoft\\.rdc\\.macos$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    },
+                                    {
+                                        "name": "accessibility.focused_ui_element.role_string",
+                                        "type": "variable_if",
+                                        "value": "AXScrollArea"
+                                    }
+                                ],
+                                "description": "Cmd+R -> F5 (Reload)",
+                                "from": {
+                                    "key_code": "r",
+                                    "modifiers": { "mandatory": ["command"] }
+                                },
+                                "to": [{ "key_code": "f5" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.microsoft\\.rdc\\.macos$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    },
+                                    {
+                                        "name": "accessibility.focused_ui_element.role_string",
+                                        "type": "variable_if",
+                                        "value": "AXScrollArea"
+                                    }
+                                ],
+                                "description": "Cmd+T -> Ctrl+T (New Tab)",
+                                "from": {
+                                    "key_code": "t",
+                                    "modifiers": { "mandatory": ["command"] }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "t",
+                                        "modifiers": ["control"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.microsoft\\.rdc\\.macos$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    },
+                                    {
+                                        "name": "accessibility.focused_ui_element.role_string",
+                                        "type": "variable_if",
+                                        "value": "AXScrollArea"
+                                    }
+                                ],
+                                "description": "Cmd+F -> Ctrl+F (Find)",
+                                "from": {
+                                    "key_code": "f",
+                                    "modifiers": { "mandatory": ["command"] }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "f",
+                                        "modifiers": ["control"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.microsoft\\.rdc\\.macos$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    },
+                                    {
+                                        "name": "accessibility.focused_ui_element.role_string",
+                                        "type": "variable_if",
+                                        "value": "AXScrollArea"
+                                    }
+                                ],
+                                "description": "Cmd+O -> Ctrl+O (Open)",
+                                "from": {
+                                    "key_code": "o",
+                                    "modifiers": { "mandatory": ["command"] }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "o",
+                                        "modifiers": ["control"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.microsoft\\.rdc\\.macos$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    },
+                                    {
+                                        "name": "accessibility.focused_ui_element.role_string",
+                                        "type": "variable_if",
+                                        "value": "AXScrollArea"
+                                    }
+                                ],
+                                "description": "Cmd+W -> Ctrl+W (Close Window)",
+                                "from": {
+                                    "key_code": "w",
+                                    "modifiers": { "mandatory": ["command"] }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "w",
+                                        "modifiers": ["control"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.microsoft\\.rdc\\.macos$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    },
+                                    {
+                                        "name": "accessibility.focused_ui_element.role_string",
+                                        "type": "variable_if",
+                                        "value": "AXScrollArea"
+                                    }
+                                ],
+                                "description": "Cmd+Q -> Alt+F4 (Quit)",
+                                "from": {
+                                    "key_code": "q",
+                                    "modifiers": { "mandatory": ["command"] }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "f4",
+                                        "modifiers": ["option"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.microsoft\\.rdc\\.macos$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    },
+                                    {
+                                        "name": "accessibility.focused_ui_element.role_string",
+                                        "type": "variable_if",
+                                        "value": "AXScrollArea"
+                                    }
+                                ],
+                                "description": "Cmd+L -> Ctrl+L (Address bar)",
+                                "from": {
+                                    "key_code": "l",
+                                    "modifiers": { "mandatory": ["command"] }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "l",
+                                        "modifiers": ["control"]
+                                    }
+                                ],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
+                        "description": "Other remote desktop clients - specific workflow",
                         "manipulators": [
                             {
                                 "description": "Swap left cmd to left ctrl for mouse navigation",
@@ -19,7 +823,6 @@
                                         "bundle_identifiers": [
                                             "^com\\.microsoft\\.rdc$",
                                             "^com\\.microsoft\\.rdc\\.mac$",
-                                            "^com\\.microsoft\\.rdc\\.macos$",
                                             "^com\\.microsoft\\.rdc\\.osx\\.beta$",
                                             "^com\\.thinomenon\\.RemoteDesktopConnection$",
                                             "^com\\.teamviewer\\.TeamViewer$",
@@ -70,7 +873,6 @@
                                         "bundle_identifiers": [
                                             "^com\\.microsoft\\.rdc$",
                                             "^com\\.microsoft\\.rdc\\.mac$",
-                                            "^com\\.microsoft\\.rdc\\.macos$",
                                             "^com\\.microsoft\\.rdc\\.osx\\.beta$",
                                             "^com\\.thinomenon\\.RemoteDesktopConnection$",
                                             "^com\\.teamviewer\\.TeamViewer$",
@@ -105,7 +907,6 @@
                                         "bundle_identifiers": [
                                             "^com\\.microsoft\\.rdc$",
                                             "^com\\.microsoft\\.rdc\\.mac$",
-                                            "^com\\.microsoft\\.rdc\\.macos$",
                                             "^com\\.microsoft\\.rdc\\.osx\\.beta$",
                                             "^com\\.thinomenon\\.RemoteDesktopConnection$",
                                             "^com\\.teamviewer\\.TeamViewer$",
@@ -140,7 +941,6 @@
                                         "bundle_identifiers": [
                                             "^com\\.microsoft\\.rdc$",
                                             "^com\\.microsoft\\.rdc\\.mac$",
-                                            "^com\\.microsoft\\.rdc\\.macos$",
                                             "^com\\.microsoft\\.rdc\\.osx\\.beta$",
                                             "^com\\.thinomenon\\.RemoteDesktopConnection$",
                                             "^com\\.teamviewer\\.TeamViewer$",
@@ -192,7 +992,6 @@
                                         "bundle_identifiers": [
                                             "^com\\.microsoft\\.rdc$",
                                             "^com\\.microsoft\\.rdc\\.mac$",
-                                            "^com\\.microsoft\\.rdc\\.macos$",
                                             "^com\\.microsoft\\.rdc\\.osx\\.beta$",
                                             "^com\\.thinomenon\\.RemoteDesktopConnection$",
                                             "^com\\.teamviewer\\.TeamViewer$",
@@ -244,7 +1043,6 @@
                                         "bundle_identifiers": [
                                             "^com\\.microsoft\\.rdc$",
                                             "^com\\.microsoft\\.rdc\\.mac$",
-                                            "^com\\.microsoft\\.rdc\\.macos$",
                                             "^com\\.microsoft\\.rdc\\.osx\\.beta$",
                                             "^com\\.thinomenon\\.RemoteDesktopConnection$",
                                             "^com\\.teamviewer\\.TeamViewer$",
@@ -291,7 +1089,6 @@
                                         "bundle_identifiers": [
                                             "^com\\.microsoft\\.rdc$",
                                             "^com\\.microsoft\\.rdc\\.mac$",
-                                            "^com\\.microsoft\\.rdc\\.macos$",
                                             "^com\\.microsoft\\.rdc\\.osx\\.beta$",
                                             "^com\\.thinomenon\\.RemoteDesktopConnection$",
                                             "^com\\.teamviewer\\.TeamViewer$",
@@ -333,7 +1130,6 @@
                                         "bundle_identifiers": [
                                             "^com\\.microsoft\\.rdc$",
                                             "^com\\.microsoft\\.rdc\\.mac$",
-                                            "^com\\.microsoft\\.rdc\\.macos$",
                                             "^com\\.microsoft\\.rdc\\.osx\\.beta$",
                                             "^com\\.thinomenon\\.RemoteDesktopConnection$",
                                             "^com\\.teamviewer\\.TeamViewer$",
@@ -376,7 +1172,6 @@
                                         "bundle_identifiers": [
                                             "^com\\.microsoft\\.rdc$",
                                             "^com\\.microsoft\\.rdc\\.mac$",
-                                            "^com\\.microsoft\\.rdc\\.macos$",
                                             "^com\\.microsoft\\.rdc\\.osx\\.beta$",
                                             "^com\\.thinomenon\\.RemoteDesktopConnection$",
                                             "^com\\.teamviewer\\.TeamViewer$",
@@ -410,7 +1205,6 @@
                                         "bundle_identifiers": [
                                             "^com\\.microsoft\\.rdc$",
                                             "^com\\.microsoft\\.rdc\\.mac$",
-                                            "^com\\.microsoft\\.rdc\\.macos$",
                                             "^com\\.microsoft\\.rdc\\.osx\\.beta$",
                                             "^com\\.thinomenon\\.RemoteDesktopConnection$",
                                             "^com\\.teamviewer\\.TeamViewer$",
@@ -444,7 +1238,6 @@
                                         "bundle_identifiers": [
                                             "^com\\.microsoft\\.rdc$",
                                             "^com\\.microsoft\\.rdc\\.mac$",
-                                            "^com\\.microsoft\\.rdc\\.macos$",
                                             "^com\\.microsoft\\.rdc\\.osx\\.beta$",
                                             "^com\\.thinomenon\\.RemoteDesktopConnection$",
                                             "^com\\.teamviewer\\.TeamViewer$",
@@ -478,7 +1271,6 @@
                                         "bundle_identifiers": [
                                             "^com\\.microsoft\\.rdc$",
                                             "^com\\.microsoft\\.rdc\\.mac$",
-                                            "^com\\.microsoft\\.rdc\\.macos$",
                                             "^com\\.microsoft\\.rdc\\.osx\\.beta$",
                                             "^com\\.thinomenon\\.RemoteDesktopConnection$",
                                             "^com\\.teamviewer\\.TeamViewer$",
@@ -512,7 +1304,6 @@
                                         "bundle_identifiers": [
                                             "^com\\.microsoft\\.rdc$",
                                             "^com\\.microsoft\\.rdc\\.mac$",
-                                            "^com\\.microsoft\\.rdc\\.macos$",
                                             "^com\\.microsoft\\.rdc\\.osx\\.beta$",
                                             "^com\\.thinomenon\\.RemoteDesktopConnection$",
                                             "^com\\.teamviewer\\.TeamViewer$",
@@ -547,7 +1338,6 @@
                                         "bundle_identifiers": [
                                             "^com\\.microsoft\\.rdc$",
                                             "^com\\.microsoft\\.rdc\\.mac$",
-                                            "^com\\.microsoft\\.rdc\\.macos$",
                                             "^com\\.microsoft\\.rdc\\.osx\\.beta$",
                                             "^com\\.thinomenon\\.RemoteDesktopConnection$",
                                             "^com\\.teamviewer\\.TeamViewer$",
@@ -581,7 +1371,6 @@
                                         "bundle_identifiers": [
                                             "^com\\.microsoft\\.rdc$",
                                             "^com\\.microsoft\\.rdc\\.mac$",
-                                            "^com\\.microsoft\\.rdc\\.macos$",
                                             "^com\\.microsoft\\.rdc\\.osx\\.beta$",
                                             "^com\\.thinomenon\\.RemoteDesktopConnection$",
                                             "^com\\.teamviewer\\.TeamViewer$",
@@ -615,7 +1404,6 @@
                                         "bundle_identifiers": [
                                             "^com\\.microsoft\\.rdc$",
                                             "^com\\.microsoft\\.rdc\\.mac$",
-                                            "^com\\.microsoft\\.rdc\\.macos$",
                                             "^com\\.microsoft\\.rdc\\.osx\\.beta$",
                                             "^com\\.thinomenon\\.RemoteDesktopConnection$",
                                             "^com\\.teamviewer\\.TeamViewer$",
@@ -649,7 +1437,6 @@
                                         "bundle_identifiers": [
                                             "^com\\.microsoft\\.rdc$",
                                             "^com\\.microsoft\\.rdc\\.mac$",
-                                            "^com\\.microsoft\\.rdc\\.macos$",
                                             "^com\\.microsoft\\.rdc\\.osx\\.beta$",
                                             "^com\\.thinomenon\\.RemoteDesktopConnection$",
                                             "^com\\.teamviewer\\.TeamViewer$",
@@ -680,7 +1467,6 @@
                                         "bundle_identifiers": [
                                             "^com\\.microsoft\\.rdc$",
                                             "^com\\.microsoft\\.rdc\\.mac$",
-                                            "^com\\.microsoft\\.rdc\\.macos$",
                                             "^com\\.microsoft\\.rdc\\.osx\\.beta$",
                                             "^com\\.thinomenon\\.RemoteDesktopConnection$",
                                             "^com\\.teamviewer\\.TeamViewer$",
@@ -714,7 +1500,6 @@
                                         "bundle_identifiers": [
                                             "^com\\.microsoft\\.rdc$",
                                             "^com\\.microsoft\\.rdc\\.mac$",
-                                            "^com\\.microsoft\\.rdc\\.macos$",
                                             "^com\\.microsoft\\.rdc\\.osx\\.beta$",
                                             "^com\\.thinomenon\\.RemoteDesktopConnection$",
                                             "^com\\.teamviewer\\.TeamViewer$",
@@ -748,7 +1533,6 @@
                                         "bundle_identifiers": [
                                             "^com\\.microsoft\\.rdc$",
                                             "^com\\.microsoft\\.rdc\\.mac$",
-                                            "^com\\.microsoft\\.rdc\\.macos$",
                                             "^com\\.microsoft\\.rdc\\.osx\\.beta$",
                                             "^com\\.thinomenon\\.RemoteDesktopConnection$",
                                             "^com\\.teamviewer\\.TeamViewer$",
@@ -782,7 +1566,6 @@
                                         "bundle_identifiers": [
                                             "^com\\.microsoft\\.rdc$",
                                             "^com\\.microsoft\\.rdc\\.mac$",
-                                            "^com\\.microsoft\\.rdc\\.macos$",
                                             "^com\\.microsoft\\.rdc\\.osx\\.beta$",
                                             "^com\\.thinomenon\\.RemoteDesktopConnection$",
                                             "^com\\.teamviewer\\.TeamViewer$",
@@ -816,7 +1599,6 @@
                                         "bundle_identifiers": [
                                             "^com\\.microsoft\\.rdc$",
                                             "^com\\.microsoft\\.rdc\\.mac$",
-                                            "^com\\.microsoft\\.rdc\\.macos$",
                                             "^com\\.microsoft\\.rdc\\.osx\\.beta$",
                                             "^com\\.thinomenon\\.RemoteDesktopConnection$",
                                             "^com\\.teamviewer\\.TeamViewer$",
@@ -850,7 +1632,6 @@
                                         "bundle_identifiers": [
                                             "^com\\.microsoft\\.rdc$",
                                             "^com\\.microsoft\\.rdc\\.mac$",
-                                            "^com\\.microsoft\\.rdc\\.macos$",
                                             "^com\\.microsoft\\.rdc\\.osx\\.beta$",
                                             "^com\\.thinomenon\\.RemoteDesktopConnection$",
                                             "^com\\.teamviewer\\.TeamViewer$",
@@ -2119,6 +2900,115 @@
                                     }
                                 ],
                                 "type": "basic"
+                            },
+                            {
+                                "from": { "key_code": "spacebar" },
+                                "parameters": { "basic.to_if_alone_timeout_milliseconds": 150 },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "mac_space_switch",
+                                            "value": 1
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "nav_layer",
+                                            "value": 1
+                                        }
+                                    }
+                                ],
+                                "to_after_key_up": [
+                                    {
+                                        "set_variable": {
+                                            "name": "nav_layer",
+                                            "value": 0
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "num_layer",
+                                            "value": 0
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "mac_space_switch",
+                                            "value": 0
+                                        }
+                                    }
+                                ],
+                                "to_if_alone": [
+                                    {
+                                        "key_code": "spacebar",
+                                        "repeat": false
+                                    }
+                                ],
+                                "type": "basic",
+                                "to_if_other_key_pressed": [
+                                    {
+                                        "other_keys": [
+                                            { "key_code": "caps_lock" },
+                                            { "key_code": "left_shift" }
+                                        ],
+                                        "to": [{ "key_code": "left_command" }]
+                                    }
+                                ],
+                                "description": "Space holds Command after Caps Lock or Left Shift"
+                            },
+                            {
+                                "type": "basic",
+                                "conditions": [
+                                    {
+                                        "type": "variable_if",
+                                        "name": "nav_layer",
+                                        "value": 1
+                                    },
+                                    {
+                                        "type": "variable_if",
+                                        "name": "mac_space_switch",
+                                        "value": 1
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "caps_lock",
+                                    "modifiers": { "optional": ["left_command"] }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "tab",
+                                        "modifiers": [],
+                                        "repeat": false
+                                    }
+                                ],
+                                "description": "Caps Lock cycles macOS apps forward"
+                            },
+                            {
+                                "type": "basic",
+                                "conditions": [
+                                    {
+                                        "type": "variable_if",
+                                        "name": "nav_layer",
+                                        "value": 1
+                                    },
+                                    {
+                                        "type": "variable_if",
+                                        "name": "mac_space_switch",
+                                        "value": 1
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "left_shift",
+                                    "modifiers": { "optional": ["left_command"] }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "tab",
+                                        "modifiers": ["left_shift"],
+                                        "repeat": false
+                                    }
+                                ],
+                                "description": "Left Shift cycles macOS apps backward"
                             },
                             {
                                 "from": {
